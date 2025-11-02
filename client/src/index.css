@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   IAF S.T.A.R. COMMAND - MILITARY THEME DESIGN SYSTEM
+   Project Hyperion 2.0 - Next-Gen Holographic Command Interface
+   ============================================================================ */
+
+/* LIGHT MODE (Not primary - app defaults to dark) */
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --border: 0 0% 90%;
+  --card: 0 0% 96%;
+  --card-foreground: 0 0% 10%;
+  --card-border: 0 0% 88%;
+  
+  --primary: 188 100% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 20%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 274 80% 60%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 85% 55%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --input: 0 0% 20%;
+  --ring: 188 100% 50%;
+  
+  --chart-1: 188 100% 50%;
+  --chart-2: 142 80% 45%;
+  --chart-3: 43 95% 55%;
+  --chart-4: 274 80% 60%;
+  --chart-5: 0 85% 55%;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Roboto', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'Orbitron', sans-serif;
+  --radius: 0.5rem;
+}
+
+/* DARK MODE (PRIMARY THEME) - Military Command Interface */
+.dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  /* Deep space blue-black base */
+  --background: 220 30% 6%; /* #0A0E1A */
+  --foreground: 0 0% 88%; /* #E0E0E0 */
+  --border: 220 15% 15%; /* Subtle borders */
+
+  /* Glassmorphism panels */
+  --card: 220 25% 14%; /* #1A2332 elevated surfaces */
+  --card-foreground: 0 0% 85%;
+  --card-border: 220 20% 18%;
+
+  /* Sidebar (slightly different from card for depth) */
+  --sidebar: 220 25% 12%;
+  --sidebar-foreground: 0 0% 85%;
+  --sidebar-border: 220 20% 20%;
+  --sidebar-primary: 188 100% 50%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 30% 18%;
+  --sidebar-accent-foreground: 188 100% 60%;
+  --sidebar-ring: 188 100% 50%;
+
+  /* Popover/Dropdown */
+  --popover: 220 25% 14%;
+  --popover-foreground: 0 0% 85%;
+  --popover-border: 220 20% 22%;
+
+  /* Operational cyan - primary action color */
+  --primary: 188 100% 50%; /* #00D9FF bright cyan */
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary (neutral gray) */
+  --secondary: 0 0% 20%;
+  --secondary-foreground: 0 0% 90%;
+
+  /* Muted backgrounds */
+  --muted: 220 20% 16%;
+  --muted-foreground: 0 0% 55%; /* #A0A0A0 secondary text */
+
+  /* Intelligence purple accent */
+  --accent: 274 80% 60%; /* #9D4EDD */
+  --accent-foreground: 0 0% 100%;
+
+  /* Critical/Alert red */
+  --destructive: 0 85% 55%; /* #FF4444 */
+  --destructive-foreground: 0 0% 100%;
+
+  /* Form inputs */
+  --input: 220 25% 18%;
+  --ring: 188 100% 50%; /* Cyan focus rings */
+
+  /* Chart colors - military palette */
+  --chart-1: 188 100% 50%; /* Cyan - friendly */
+  --chart-2: 142 80% 45%; /* Green - success/healthy */
+  --chart-3: 43 95% 55%; /* Amber - warning */
+  --chart-4: 274 80% 60%; /* Purple - intelligence */
+  --chart-5: 0 85% 55%; /* Red - critical */
+
+  /* Typography */
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Roboto', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'Orbitron', sans-serif;
+  --radius: 0.5rem;
+
+  /* Custom military colors (not in tailwind config) */
+  --success: 142 80% 45%; /* #00FF88 */
+  --warning: 43 95% 55%; /* #FFB800 */
+  --info: 188 100% 50%; /* #00D9FF */
+  --cyber-purple: 274 80% 60%; /* #9D4EDD */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    overflow: hidden; /* Prevent scrolling - map fills viewport */
+  }
+
+  /* Orbitron for headings and UI labels */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Scanline effect overlay (subtle) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      transparent 1px,
+      transparent 2px
+    );
+    z-index: 9999;
+  }
+}
+
+/* ============================================================================
+   CUSTOM UTILITIES FOR MILITARY INTERFACE
+   ============================================================================ */
+
+@layer utilities {
+  /* Glassmorphism panel effect */
+  .glass-panel {
+    background: rgba(26, 35, 50, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Holographic glow effect */
+  .holo-glow {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.5),
+                0 0 40px rgba(0, 217, 255, 0.3),
+                inset 0 0 20px rgba(0, 217, 255, 0.1);
+  }
+
+  /* Gradient border animation */
+  .gradient-border {
+    position: relative;
+    background: transparent;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, #00D9FF, #9D4EDD, #00D9FF);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: gradient-rotate 3s linear infinite;
+  }
+
+  @keyframes gradient-rotate {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  /* Pulsing animation for active elements */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 10px rgba(0, 217, 255, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 20px rgba(0, 217, 255, 0.8);
+    }
+  }
+
+  /* Status indicator colors */
+  .status-operational { @apply text-[#00FF88]; }
+  .status-warning { @apply text-[#FFB800]; }
+  .status-critical { @apply text-[#FF4444]; }
+  .status-standby { @apply text-[#6C757D]; }
+
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  /* Remove default elevation on specific cases */
+  .no-default-hover-elevate {}
+  .no-default-active-elevate {}
+
+  /* ============================================================================
+     ELEVATION SYSTEM (from template)
+     ============================================================================ */
+
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+}
